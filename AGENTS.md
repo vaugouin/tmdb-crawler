@@ -68,8 +68,8 @@ Naive `DATETIME` / `DATE` columns hold naive Europe/Paris time. Compute them in 
 
 ---
 
-**Last Updated**: 2026-12-13
-**Current Version**: 1.0.25
+**Last Updated**: 2026-12-14
+**Current Version**: 1.0.26
 
 ## Backlog (Nestor second-brain)
 

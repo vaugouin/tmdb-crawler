@@ -111,6 +111,11 @@ try:
                 intloaddatainfile = False
                 # First download the id file from the TMDb HTTP server and import them in the MySQL database
                 # (Loop #1)
+                # Every LOAD DATA below says ESCAPED BY '': each line must reach JSON_VALUE
+                # untouched. With the default escape character (the backslash), MariaDB ate
+                # the backslash of JSON escapes before parsing: "animals \u0026 nature" was
+                # stored as "animals u0026 nature" (153 keywords in the export of 2026-12-13),
+                # and a \" left a bare quote, so the line was no longer JSON (TMDB-MOVIE-PREPROCESS-081).
                 for inttmdbidfilename,strtmdbidfilename in arrtmdbidfilename.items():
                     strlocalgzfilename = '/shared/' + strtmdbidfilename + '.json.gz'
                     strlocaljsonfilename = '/shared/' + strtmdbidfilename + '.json'
@@ -120,7 +125,7 @@ try:
                         intloaddatainfile = True
                         strsqlload = f"""LOAD DATA LOCAL INFILE '{strlocaljsonfilename}'
 INTO TABLE {strtmdbidsqltable} 
-FIELDS TERMINATED BY '\t' 
+FIELDS TERMINATED BY '\t' ESCAPED BY '' 
 LINES TERMINATED BY '\n' 
 (@json_row)
 SET 
@@ -135,7 +140,7 @@ video = JSON_VALUE(@json_row, '$.video'); """
                         intloaddatainfile = True
                         strsqlload = f"""LOAD DATA LOCAL INFILE '{strlocaljsonfilename}'
 INTO TABLE {strtmdbidsqltable} 
-FIELDS TERMINATED BY '\t' 
+FIELDS TERMINATED BY '\t' ESCAPED BY '' 
 LINES TERMINATED BY '\n' 
 (@json_row)
 SET 
@@ -149,7 +154,7 @@ popularity = JSON_VALUE(@json_row, '$.popularity'); """
                         intloaddatainfile = True
                         strsqlload = f"""LOAD DATA LOCAL INFILE '{strlocaljsonfilename}'
 INTO TABLE {strtmdbidsqltable} 
-FIELDS TERMINATED BY '\t' 
+FIELDS TERMINATED BY '\t' ESCAPED BY '' 
 LINES TERMINATED BY '\n' 
 (@json_row)
 SET 
@@ -161,7 +166,7 @@ name = JSON_VALUE(@json_row, '$.name'); """
                         intloaddatainfile = True
                         strsqlload = f"""LOAD DATA LOCAL INFILE '{strlocaljsonfilename}'
 INTO TABLE {strtmdbidsqltable} 
-FIELDS TERMINATED BY '\t' 
+FIELDS TERMINATED BY '\t' ESCAPED BY '' 
 LINES TERMINATED BY '\n' 
 (@json_row)
 SET 
@@ -173,7 +178,7 @@ popularity = JSON_VALUE(@json_row, '$.popularity'); """
                         intloaddatainfile = True
                         strsqlload = f"""LOAD DATA LOCAL INFILE '{strlocaljsonfilename}'
 INTO TABLE {strtmdbidsqltable} 
-FIELDS TERMINATED BY '\t' 
+FIELDS TERMINATED BY '\t' ESCAPED BY '' 
 LINES TERMINATED BY '\n' 
 (@json_row)
 SET 
@@ -185,7 +190,7 @@ name = JSON_VALUE(@json_row, '$.name'); """
                         intloaddatainfile = True
                         strsqlload = f"""LOAD DATA LOCAL INFILE '{strlocaljsonfilename}'
 INTO TABLE {strtmdbidsqltable} 
-FIELDS TERMINATED BY '\t' 
+FIELDS TERMINATED BY '\t' ESCAPED BY '' 
 LINES TERMINATED BY '\n' 
 (@json_row)
 SET 
@@ -197,7 +202,7 @@ name = JSON_VALUE(@json_row, '$.name'); """
                         intloaddatainfile = True
                         strsqlload = f"""LOAD DATA LOCAL INFILE '{strlocaljsonfilename}'
 INTO TABLE {strtmdbidsqltable} 
-FIELDS TERMINATED BY '\t' 
+FIELDS TERMINATED BY '\t' ESCAPED BY '' 
 LINES TERMINATED BY '\n' 
 (@json_row)
 SET 
