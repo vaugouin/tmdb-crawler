@@ -64,12 +64,12 @@ See README § Usage and the `Dockerfile`. Pass credentials at runtime (`--env-fi
 
 ## Clock (2026-10-19, DEPLOYMENT-015)
 
-Naive `DATETIME` / `DATE` columns hold naive Europe/Paris time. Compute them in Python with `datetime.now(cp.paris_tz)` (`paris_tz` inside `tmdb_functions.py`; pytz, so the image needs no `tzdata`), never with a bare `datetime.now()` (UTC in the container) nor with the server clock `NOW()` / `CURDATE()`, in a write or in a comparison (TMDB-CRAWLER-034). A human-read date is Europe/Paris with its offset, never a fixed `+02:00`. `tmdb_functions.py` is byte-identical in sparql-crawler and wikidata-crawler: carry any fix to both copies and compare the hashes.
+Naive `DATETIME` / `DATE` columns hold naive Europe/Paris time. Compute them in Python with `datetime.now(cp.paris_tz)` (`paris_tz` inside `tmdb_functions.py`; pytz, so the image needs no `tzdata`), never with a bare `datetime.now()` (UTC in the container) nor with the server clock `NOW()` / `CURDATE()`, in a write or in a comparison (TMDB-CRAWLER-034). A human-read date is Europe/Paris with its offset, never a fixed `+02:00`. `tmdb_functions.py` is byte-identical in sparql-crawler, wikidata-crawler and manual-refresh: carry any change to the three copies and compare the hashes. In manual-refresh, a feature that needs a new startup call in `tmdb-crawler.py` (like `f_tmdbsocialensurecolumns()`) also needs it in `update_entity.py`.
 
 ---
 
-**Last Updated**: 2026-12-23
-**Current Version**: 1.0.36
+**Last Updated**: 2026-12-24
+**Current Version**: 1.0.37
 
 ## Backlog (Nestor second-brain)
 
